@@ -7,7 +7,6 @@ use crate::ui::app;
 use eframe::egui::{self};
 
 fn main() {
-    rust_i18n::set_locale("en");
     let icon = eframe::icon_data::from_png_bytes(include_bytes!("../assets/icon.png"))
         .expect("Failed to load application icon");
 
@@ -24,7 +23,7 @@ fn main() {
     if let Err(error) = eframe::run_native(
         "Zusteller",
         options,
-        Box::new(|_cc| Ok(Box::new(app::PostMan::default()))),
+        Box::new(|cc| Ok(Box::new(app::PostMan::new(cc)))),
     ) {
         eprintln!("Error while opening app! {error}");
     }

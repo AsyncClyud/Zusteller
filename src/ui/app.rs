@@ -4,10 +4,25 @@ use reqwest::header::HeaderMap;
 use rust_i18n::t;
 use std::sync::mpsc::Receiver;
 
-// ToDo: make a storage
 #[derive(serde::Serialize, serde::Deserialize)]
 pub struct AppSettings {
     pub language: String,
+}
+
+impl Default for AppSettings {
+    fn default() -> Self {
+        Self {
+            language: String::from("en"),
+        }
+    }
+}
+
+impl AppSettings {
+    fn new(cc: &eframe::CreationContext<'_>) -> Self {
+        cc.storage
+            .and_then(|storage| eframe::get_value(storage, "app_settings"))
+            .unwrap_or_default()
+    }
 }
 
 pub struct PostMan {
@@ -26,8 +41,8 @@ pub struct PostMan {
     pub receiver: Option<Receiver<Result<String, String>>>,
 }
 
-impl Default for PostMan {
-    fn default() -> Self {
+impl PostMan {
+    fn default(cc: &eframe::CreationContext<'_>) -> Self {
         Self {
             adress: String::from(""),
             method: String::from("GET"),
@@ -36,9 +51,7 @@ impl Default for PostMan {
             header_value: String::from("Zusteller/0.5.0"),
             header_message: String::from(""),
             body: String::from(""),
-            settings: AppSettings {
-                language: String::from("en"),
-            },
+            settings: AppSettings::new(cc),
             show_settings: false,
             runtime: tokio::runtime::Builder::new_multi_thread()
                 .enable_all()
@@ -50,18 +63,17 @@ impl Default for PostMan {
             receiver: None,
         }
     }
-}
-
-impl Default for AppSettings {
-    fn default() -> Self {
-        Self {
-            language: String::from("en"),
-        }
+    pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
+        PostMan::default(cc)
     }
 }
 
 impl eframe::App for PostMan {
+    fn save(&mut self, storage: &mut dyn eframe::Storage) {
+        eframe::set_value(storage, "app_settings", &self.settings);
+    }
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        rust_i18n::set_locale(self.settings.language.as_str());
         egui::CentralPanel::default().show(ui, |ui| {
             egui::MenuBar::new().ui(ui, |ui| {
                 ui.menu_button(t!("settings.title").to_string(), |ui| {
@@ -79,7 +91,6 @@ impl eframe::App for PostMan {
 
             request_builder::show_request_builder(ui, self);
             response::show_response(ui, self.response.clone());
-            // Show settings window if show_settings argument is true
             if self.show_settings {
                 settings::show_settings_window(ui, self);
             }
