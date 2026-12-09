@@ -19,6 +19,8 @@ headers.value: "Wert"
 headers.message: "Header erfolgreich hinzugefügt."
 headers.add: "Header hinzufügen"
 headers.remove: "Entfernen"
+headers.update: "Update"
+headers.update.label: "Header aktualisieren"
 headers.remove.all: "Alle Header entfernen"
 
 response.title: "Antwort"

@@ -8,6 +8,15 @@ pub fn add_headers(requ: &mut app::PostMan) -> Result<(), String> {
     Ok(())
 }
 
+pub fn update_header(headers: &mut HeaderMap, key: &str, new_value: &str) {
+    if let (Ok(name), Ok(value)) = (
+        HeaderName::from_bytes(key.as_bytes()),
+        HeaderValue::from_str(new_value),
+    ) {
+        headers.insert(name, value);
+    }
+}
+
 pub fn remove_header(headermap: &mut HeaderMap, key: String) {
     let _ = headermap.remove(key);
 }

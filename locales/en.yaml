@@ -19,7 +19,10 @@ headers.value: "Value"
 headers.add: "Add Header"
 headers.message: "Header added successfully"
 headers.remove: "Remove"
+headers.update: "Update"
+headers.update.label: "Update header"
 headers.remove.all: "Remove all headers"
+
 response.title: "Response"
 
 errors.timeout: "Request timed out."

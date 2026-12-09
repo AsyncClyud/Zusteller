@@ -31,10 +31,13 @@ pub struct PostMan {
     pub headermap: HeaderMap,
     pub header_key: String,
     pub header_value: String,
+    pub new_header_value: String,
     pub header_message: String,
     pub body: String,
     pub settings: AppSettings,
     pub show_settings: bool,
+    pub show_header_update: bool,
+    pub current_header_key: Option<String>,
     pub runtime: tokio::runtime::Runtime,
     pub client: reqwest::Client,
     pub response: String,
@@ -49,10 +52,13 @@ impl PostMan {
             headermap: HeaderMap::new(),
             header_key: String::from("User-Agent"),
             header_value: String::from("Zusteller/0.5.0"),
+            new_header_value: String::from(""),
             header_message: String::from(""),
             body: String::from(""),
             settings: AppSettings::new(cc),
             show_settings: false,
+            show_header_update: false,
+            current_header_key: None,
             runtime: tokio::runtime::Builder::new_multi_thread()
                 .enable_all()
                 .worker_threads(2)

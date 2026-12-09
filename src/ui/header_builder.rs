@@ -1,4 +1,4 @@
-use crate::api::headers::{clear_headers, remove_header};
+use crate::api::headers::{clear_headers, remove_header, update_header};
 use crate::{api::headers, ui::app::PostMan};
 
 use eframe::egui::vec2;
@@ -64,19 +64,40 @@ pub fn show_headers(ui: &mut egui::Ui, app: &mut PostMan) {
                         ui.end_row();
 
                         let headermap = &mut app.headermap;
-                        let mut header_to_remove = Some("");
+                        let mut header_to_remove: Option<String> = None;
 
                         for (key, value) in headermap.iter() {
                             ui.label(key.as_str());
-                            ui.label(value.to_str().unwrap());
+                            ui.label(value.to_str().unwrap_or(""));
+                            if ui.button(t!("headers.update").to_string()).clicked() {
+                                app.show_header_update = true;
+                                app.current_header_key = Some(key.as_str().to_string());
+                                app.new_header_value = value.to_str().unwrap_or("").to_string();
+                            }
                             if ui.button(t!("headers.remove").to_string()).clicked() {
-                                header_to_remove = Some(key.as_str())
+                                header_to_remove = Some(key.as_str().to_string());
                             }
                             ui.end_row();
                         }
+                        if app.show_header_update {
+                            ui.label(t!("headers.update.label").to_string());
+                            ui.add(
+                                egui::TextEdit::singleline(&mut app.new_header_value)
+                                    .desired_rows(2)
+                                    .desired_width(465.0)
+                                    .hint_text(t!("headers.value").to_string())
+                                    .char_limit(128),
+                            );
+                            if ui.button(t!("headers.update").to_string()).clicked() {
+                                if let Some(key) = app.current_header_key.take() {
+                                    update_header(headermap, &key, &app.new_header_value);
+                                }
+                                app.show_header_update = false;
+                            }
+                        }
                         if let Some(key) = header_to_remove {
-                            remove_header(headermap, key.to_string());
-                        };
+                            remove_header(headermap, key);
+                        }
                     })
             })
     });

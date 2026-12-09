@@ -19,6 +19,8 @@ headers.value: "Значение"
 headers.message: "Заголовок был успешно добавлен"
 headers.add: "Добавить заголовок"
 headers.remove: "Удалить"
+headers.update: "Обновить"
+headers.update.label: "Обновить заголовок"
 headers.remove.all: "Удалить все заголовки"
 
 response.title: "Ответ"
