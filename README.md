@@ -18,7 +18,7 @@ Built with Rust, `egui`, and `reqwest`, Zusteller focuses on low resource consum
 - HTTP methods: `GET`, `POST`, `PUT`, `PATCH`, `DELETE`.
 - Request body support for raw text and JSON.
 - Response viewing with scrolling.
-- Custom HTTP headers *(in development)*.
+- Custom HTTP headers.
 - Customizable `User-Agent`.
 
 ### Planned Features
@@ -86,7 +86,7 @@ Zusteller/
 | Basic HTTP methods | Implemented |
 | Request body | Implemented |
 | Response copying | Implemented |
-| Custom HTTP headers | In Development |
+| Custom HTTP headers | Implemented |
 | Customizable User-Agent | Implemented |
 | PATCH support | Implemented |
 | File uploads | Planned |
